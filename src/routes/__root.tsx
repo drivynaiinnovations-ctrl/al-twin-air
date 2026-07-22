@@ -7,6 +7,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
+import { useEffect } from "react";
 
 import appCss from "../styles.css?url";
 
@@ -72,14 +73,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Al's Twin Air, LLC — HVAC & Plumbing · Washington DC Metro" },
-      { name: "description", content: "Licensed HVAC and plumbing services in Washington DC, Maryland & Virginia. AC repair, heating, boilers, drain cleaning, water heaters. 24/7 emergency service. Call 202-388-3888." },
-      { property: "og:title", content: "Al's Twin Air, LLC — Washington DC Metro HVAC & Plumbing" },
-      { property: "og:description", content: "Washington DC Metro's trusted HVAC and plumbing team. Residential, commercial & property management. Call 202-388-3888." },
+      { title: "Call Dave! Emergency HVAC Services — Lanham & Prince George's County, MD" },
+      { name: "description", content: "Licensed emergency HVAC service in Lanham, MD and Prince George's County. AC repair, heating, boilers, 24/7 emergency service. Call 301-555-1234." },
+      { property: "og:title", content: "Call Dave! Emergency HVAC Services — Lanham & PG County, MD" },
+      { property: "og:description", content: "Prince George's County's trusted emergency HVAC team. Residential, commercial & property management. Call 301-555-1234." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:title", content: "Al's Twin Air, LLC" },
-      { name: "twitter:description", content: "Licensed HVAC & plumbing serving Washington DC Metro 24/7. Call 202-388-3888." },
+      { name: "twitter:title", content: "Call Dave! Emergency HVAC Services" },
+      { name: "twitter:description", content: "Licensed emergency HVAC serving Lanham & Prince George's County 24/7. Call 301-555-1234." },
       { name: "robots", content: "index, follow" },
     ],
     links: [
@@ -112,12 +113,32 @@ function RootShell({ children }: { children: React.ReactNode }) {
   );
 }
 
+function ChatWidget() {
+  useEffect(() => {
+    if (document.getElementById("lc-chat-widget-script")) return;
+    const div = document.createElement("div");
+    div.setAttribute("data-chat-widget", "");
+    div.setAttribute("data-widget-id", "6a343b46110052ec1c73b0e1");
+    div.setAttribute("data-location-id", "Y7sbXGRjBcmn8TD4L1TG");
+    document.body.appendChild(div);
+    const script = document.createElement("script");
+    script.id = "lc-chat-widget-script";
+    script.src = "https://widgets.leadconnectorhq.com/loader.js";
+    script.setAttribute("data-resources-url", "https://widgets.leadconnectorhq.com/chat-widget/loader.js");
+    script.setAttribute("data-widget-id", "6a343b46110052ec1c73b0e1");
+    script.setAttribute("data-source", "WEB_USER");
+    document.body.appendChild(script);
+  }, []);
+  return null;
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
   return (
     <QueryClientProvider client={queryClient}>
       <Outlet />
+      <ChatWidget />
     </QueryClientProvider>
   );
 }

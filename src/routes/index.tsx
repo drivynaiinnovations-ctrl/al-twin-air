@@ -3,12 +3,12 @@ import { useState, useEffect } from "react";
 import {
   Phone, Calendar, ShieldCheck, Clock, Home, Building2, Landmark,
   Wrench, Siren, CheckCircle2, ArrowRight, Mail, Droplets,
-  Gauge, Star, AlertTriangle, Wind, Flame, Award, MapPin, Settings,
+  Star, AlertTriangle, Wind, Flame, Award, MapPin, Settings,
 } from "lucide-react";
-import hero1 from "@/assets/damaged-pipe-with-leaking.jpg";
-import hero2 from "@/assets/is-your-toilet-leaking.jpg";
-import hero3 from "@/assets/plumber-fixing-toilet-washroom.jpg";
-import hero4 from "@/assets/Garbage-Disposal-Repair.jpg";
+import hero1 from "@/assets/hvac-ac-repair.jpg";
+import hero2 from "@/assets/hvac-boiler-repair.jpg";
+import hero3 from "@/assets/hvac-refrigerant-gauge.jpg";
+import hero4 from "@/assets/hvac-commercial-units.jpg";
 import { VoiceWidget } from "@/components/site/VoiceWidget";
 import { AlexChat } from "@/components/site/AlexChat";
 import { Reveal } from "@/components/site/Reveal";
@@ -19,66 +19,64 @@ export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: "Al's Twin Air, LLC — HVAC & Plumbing · Washington DC Metro" },
-      { name: "description", content: "Licensed HVAC and plumbing services across Washington DC, Maryland & Virginia. AC repair, heating, boilers, drain cleaning, water heaters. 24/7 emergency. Call 202-388-3888." },
-      { property: "og:title", content: "Al's Twin Air, LLC — Washington DC Metro" },
-      { property: "og:description", content: "Trusted HVAC and plumbing for homes, businesses and property managers in the DC Metro area." },
+      { title: "Call Dave! Emergency HVAC Services — Lanham & Prince George's County, MD" },
+      { name: "description", content: "Licensed emergency HVAC service in Lanham, MD and Prince George's County. AC repair, heating, boilers, 24/7 emergency. Call 301-555-1234." },
+      { property: "og:title", content: "Call Dave! Emergency HVAC Services — Lanham & PG County, MD" },
+      { property: "og:description", content: "Trusted emergency HVAC for homes, businesses and property managers in Prince George's County." },
       { property: "og:image", content: hero1 },
     ],
   }),
 });
 
-const PHONE = "202-388-3888";
-const PHONE2 = "301-996-4274";
-const EMAIL = "alstwinair.llc@gmail.com";
-const ADDRESS = "1914 Benning Road, NE Suite 100, Washington, DC 20002";
+const PHONE = "301-555-1234";
+const EMAIL = "dave@calldaveair.com";
+const ADDRESS = "Lanham, MD 20706";
 const GHL_BOOKING_URL = "#book";
-const GOOGLE_REVIEW_COUNT = 120;
+const GOOGLE_REVIEW_COUNT = 85;
+const GOOGLE_REVIEW_URL = "https://www.google.com/search?q=Call+Dave+Emergency+HVAC+Lanham+MD+reviews";
 
 const HERO_SLIDES = [
   {
     img: hero1,
     flip: false,
-    badge: "HVAC Service · Washington DC Metro",
+    badge: "HVAC Service · PG County, MD",
     line1: "Your AC Quit.",
     line2: "We're On The Way.",
-    sub: "Al's Twin Air dispatches licensed HVAC technicians across DC, Maryland & Virginia — fast diagnosis, same-day repairs, 24/7 availability.",
+    sub: "Call Dave! dispatches licensed HVAC technicians across Lanham and Prince George's County — fast diagnosis, same-day repairs, 24/7 availability.",
   },
   {
     img: hero2,
     flip: true,
-    badge: "Plumbing · Priority Dispatch",
-    line1: "Leak. Drain. Pipe.",
-    line2: "One Call Handles It.",
-    sub: "From a dripping faucet to a burst pipe, Al's Twin Air's licensed plumbers arrive ready — same day, fully stocked, guaranteed work.",
+    badge: "Heating & Boilers · PG County, MD",
+    line1: "Heat Out In January?",
+    line2: "We Don't Wait.",
+    sub: "Boilers, gas systems, radiators, heat pumps — Call Dave! restores your heat fast. Emergency dispatch available around the clock.",
   },
   {
     img: hero3,
     flip: false,
-    badge: "Heating & Boilers · DC Metro",
-    line1: "Heat Out In January?",
-    line2: "We Don't Wait.",
-    sub: "Boilers, gas systems, radiators, oil furnaces — Al's Twin Air restores your heat fast. Emergency dispatch available around the clock.",
+    badge: "Emergency HVAC · 24/7",
+    line1: "HVAC Emergency?",
+    line2: "We Come To You.",
+    sub: "Broken AC in August. No heat in January. Call Dave! is available 24 hours a day, 7 days a week across Lanham and Prince George's County.",
   },
   {
     img: hero4,
-    flip: true,
+    flip: false,
     badge: "Property Management · Full Service",
-    line1: "HVAC & Plumbing",
+    line1: "Emergency HVAC.",
     line2: "One Trusted Team.",
-    sub: "Property managers trust Al's Twin Air for reliable maintenance contracts, fast response, and professional work across the entire DC Metro area.",
+    sub: "Property managers trust Call Dave! for reliable maintenance contracts, fast response, and professional work across Prince George's County.",
   },
 ] as const;
 
 const SERVICES = [
-  { key: "ac_cooling",    label: "AC & Cooling",    icon: Wind,         priority: false },
-  { key: "heating",       label: "Heating & Heat",  icon: Flame,        priority: false },
-  { key: "drain",         label: "Drain Cleaning",  icon: Droplets,     priority: false },
-  { key: "water_heater",  label: "Water Heater",    icon: Gauge,        priority: false },
-  { key: "pipe_repair",   label: "Pipe Repair",     icon: Wrench,       priority: false },
-  { key: "hvac_maint",    label: "HVAC Maintenance",icon: Settings,     priority: false },
-  { key: "leak",          label: "Leak Detection",  icon: AlertTriangle,priority: true  },
-  { key: "emergency",     label: "Emergency",       icon: Siren,        priority: true  },
+  { key: "ac_cooling",    label: "AC & Cooling",       icon: Wind,          priority: false },
+  { key: "heating",       label: "Heating & Boilers",  icon: Flame,         priority: false },
+  { key: "hvac_maint",    label: "HVAC Maintenance",   icon: Settings,      priority: false },
+  { key: "emergency",     label: "Emergency HVAC",     icon: Siren,         priority: true  },
+  { key: "chiller",       label: "Chiller Systems",    icon: AlertTriangle, priority: false },
+  { key: "water_source",  label: "Water Source HVAC",  icon: Droplets,      priority: false },
 ] as const;
 
 const TIME_SLOTS = [
@@ -90,10 +88,10 @@ const TIME_SLOTS = [
 ] as const;
 
 const REVIEWS = [
-  { name: "Marcus W.", location: "Washington, DC", rating: 5, text: "Al's Twin Air installed a new split system in my row house. Professional crew, spotless cleanup, and the AC has run perfectly all summer. Won't call anyone else." },
-  { name: "Patricia H.", location: "Silver Spring, MD", rating: 5, text: "Called them at 10pm when my boiler went out in January. Tech was at my door in under two hours and fixed it the same night. Truly 24/7 — not just a slogan." },
-  { name: "David R.", location: "Bethesda, MD", rating: 5, text: "Had a drain backup and a failing AC unit at the same time. Al's Twin Air handled both in one visit. Incredibly efficient and the pricing was fair. Highly recommend." },
-  { name: "Cheryl M.", location: "Arlington, VA", rating: 5, text: "We use them for our property management portfolio. The maintenance contracts save us money and every call gets handled right the first time. Reliable every single visit." },
+  { name: "Marcus W.", location: "Lanham, MD", rating: 5, text: "Call Dave! installed a new heat pump in my townhome. Professional crew, spotless cleanup, and the system has run perfectly all summer. Won't call anyone else." },
+  { name: "Patricia H.", location: "Bowie, MD", rating: 5, text: "Called them at 10pm when my boiler went out in January. Tech was at my door in under two hours and fixed it the same night. Truly 24/7 — not just a slogan." },
+  { name: "David R.", location: "Hyattsville, MD", rating: 5, text: "My AC failed during a heat wave and Call Dave! had a tech out within two hours. Diagnosed a bad capacitor and had it running cold again same day." },
+  { name: "Cheryl M.", location: "Upper Marlboro, MD", rating: 5, text: "We use them for our property management portfolio. The maintenance contracts save us money and every HVAC call gets handled right the first time. Reliable every single visit." },
 ];
 
 function TypeWriter({ text }: { text: string }) {
@@ -153,10 +151,10 @@ function Hero({ onBook }: { onBook: () => void }) {
             <TypeWriter text="Here When You Need Us · 24/7" />
           </p>
           <h1 className="font-display font-black text-white leading-none mb-4" style={{ fontSize: "min(14vw, 5rem)" }}>
-            HVAC &amp; Plumbing<br /><span className="text-turquoise">Done Right.</span>
+            Emergency HVAC<br /><span className="text-turquoise">Done Right.</span>
           </h1>
           <p className="text-white/70 text-base leading-relaxed">
-            Al's Twin Air handles AC, heating, boilers, plumbing, and 24/7 emergencies across the entire Washington DC Metro area.
+            Call Dave! handles AC, heating, boilers, and 24/7 emergencies across Lanham and Prince George's County.
           </p>
         </div>
         <div className="flex flex-col gap-3">
@@ -168,7 +166,7 @@ function Hero({ onBook }: { onBook: () => void }) {
             className="border-2 border-white/30 text-white font-semibold px-6 py-4 rounded-xl flex items-center justify-center gap-2 hover:border-turquoise hover:text-turquoise transition">
             <Phone className="size-5" /> {PHONE}
           </a>
-          <a href="https://g.page/r/alstwinair/review" target="_blank" rel="noopener noreferrer"
+          <a href={GOOGLE_REVIEW_URL} target="_blank" rel="noopener noreferrer"
             className="bg-white px-5 py-3.5 rounded-xl flex items-center justify-center gap-2.5 hover:opacity-90 transition shadow-md">
             <span className="flex gap-0.5">
               {[0,1,2,3,4].map((i) => <Star key={i} className="size-3.5 fill-yellow-400 text-yellow-400" />)}
@@ -217,7 +215,7 @@ function Hero({ onBook }: { onBook: () => void }) {
             <div className="flex flex-wrap gap-4 text-sm text-white/70">
               <span className="flex items-center gap-1.5"><CheckCircle2 className="size-4 text-turquoise" /> Open 24 Hours</span>
               <span className="flex items-center gap-1.5"><CheckCircle2 className="size-4 text-turquoise" /> Licensed & Insured</span>
-              <span className="flex items-center gap-1.5"><Award className="size-4 text-turquoise" /> HVAC & Plumbing</span>
+              <span className="flex items-center gap-1.5"><Award className="size-4 text-turquoise" /> Emergency HVAC</span>
             </div>
           </div>
         </div>
@@ -238,7 +236,7 @@ function TrustBar() {
   const items = [
     { icon: ShieldCheck, label: "Licensed & Insured" },
     { icon: Clock, label: "Open 24 Hours — 7 Days a Week" },
-    { icon: CheckCircle2, label: "HVAC & Plumbing · One Call" },
+    { icon: CheckCircle2, label: "Emergency HVAC · One Call" },
   ];
   return (
     <section className="hidden md:block bg-white border-b border-border">
@@ -259,7 +257,7 @@ function BookingWidget() {
   const [timeSlot, setTimeSlot] = useState<string>("9am-11am");
 
   const isEmergency = TIME_SLOTS.find((s) => s.key === timeSlot)?.emergency ?? false;
-  const isUrgent = selected === "leak" || selected === "emergency";
+  const isUrgent = selected === "emergency";
 
   return (
     <section id="book-service" className="py-20 bg-secondary/40 scroll-mt-16">
@@ -271,14 +269,14 @@ function BookingWidget() {
                 Book Your Service <br />in Seconds.
               </h2>
               <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                Select your service, pick a time window, and we'll handle the rest. HVAC and plumbing on the same booking — one team, one call.
+                Select your service, pick a time window, and we'll handle the rest. One team, one call.
               </p>
               <ul className="hidden md:block space-y-3">
                 {[
-                  "9am – 3pm: standard rate for HVAC & plumbing",
+                  "9am – 3pm: standard rate for HVAC service",
                   "3pm – 6pm & After 7pm: emergency rate applies",
                   "SMS & email confirmation sent instantly",
-                  "Leak and emergency jobs flagged for priority dispatch",
+                  "Emergency jobs flagged for priority dispatch",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2 text-sm text-charcoal/85">
                     <CheckCircle2 className="size-4 text-turquoise shrink-0 mt-0.5" />
@@ -297,7 +295,7 @@ function BookingWidget() {
                 </div>
                 <div>
                   <p className="font-semibold text-charcoal text-sm">Book a Service</p>
-                  <p className="text-xs text-muted-foreground">Al's Twin Air, LLC</p>
+                  <p className="text-xs text-muted-foreground">Call Dave! Emergency HVAC Services</p>
                 </div>
               </div>
 
@@ -318,7 +316,7 @@ function BookingWidget() {
                   );
                 })}
               </div>
-              <div className="grid grid-cols-4 gap-1.5 mb-5">
+              <div className="grid grid-cols-2 gap-1.5 mb-5">
                 {SERVICES.slice(4).map((s) => (
                   <button key={s.key} onClick={() => setSelected(s.key)}
                     className={`px-2 py-1.5 rounded-lg border text-xs font-medium transition text-center leading-tight ${
@@ -334,7 +332,7 @@ function BookingWidget() {
               {isUrgent && (
                 <div className="flex items-start gap-2 bg-turquoise/8 border border-turquoise/30 rounded-xl px-3 py-2.5 mb-4 text-xs text-charcoal/80">
                   <AlertTriangle className="size-4 text-turquoise shrink-0 mt-0.5" />
-                  <span><strong className="text-turquoise">Priority dispatch</strong> — leaks and emergencies are flagged for our fastest available technician.</span>
+                  <span><strong className="text-turquoise">Priority dispatch</strong> — emergencies are flagged for our fastest available technician.</span>
                 </div>
               )}
 
@@ -412,22 +410,22 @@ function WhoWeServe() {
   const cards = [
     {
       icon: Home, title: "Residential", tag: "Your home comfort — handled with care.",
-      items: ["Emergency HVAC & plumbing response", "AC install, repair & seasonal tune-ups", "Heating, boiler & furnace service", "Drain cleaning & pipe repair", "Water heater install & repair", "24/7 emergency dispatch"],
+      items: ["Emergency HVAC response", "AC install, repair & seasonal tune-ups", "Heating, boiler & furnace service", "Thermostat & smart control installs", "Seasonal AC & heating tune-ups", "24/7 emergency dispatch"],
     },
     {
       icon: Building2, title: "Commercial", tag: "Keeping your business running without interruption.",
-      items: ["Commercial HVAC systems & chillers", "Multi-unit building HVAC & plumbing", "Roof-top unit service & repair", "Preventive maintenance contracts", "Water source heat pump systems", "Code-compliant commercial work"],
+      items: ["Commercial HVAC systems & chillers", "Multi-unit building HVAC systems", "Roof-top unit service & repair", "Preventive maintenance contracts", "Water source heat pump systems", "Code-compliant commercial work"],
     },
     {
       icon: Landmark, title: "Property Management", tag: "One team for every property in your portfolio.",
-      items: ["Portfolio-wide maintenance contracts", "Priority emergency response", "Scheduled HVAC & plumbing service", "Vetted & background-checked techs", "Detailed service documentation", "Long-term service agreements"],
+      items: ["Portfolio-wide maintenance contracts", "Priority emergency response", "Scheduled HVAC service", "Vetted & background-checked techs", "Detailed service documentation", "Long-term service agreements"],
     },
   ];
   return (
     <section id="who" className="py-24 bg-white scroll-mt-16">
       <div className="max-w-7xl mx-auto px-5 lg:px-8">
-        <SectionHeader kicker="Built for Every Customer" title="One team. Every HVAC & plumbing need."
-          sub="Residential, commercial, and property management across the Washington DC Metro — one standard of excellence, every call." />
+        <SectionHeader kicker="Built for Every Customer" title="One team. Every emergency HVAC need."
+          sub="Residential, commercial, and property management across Lanham and Prince George's County — one standard of excellence, every call." />
         <div className="grid md:grid-cols-3 gap-6">
           {cards.map((c, i) => (
             <Reveal key={c.title} delay={i * 100}>
@@ -456,16 +454,16 @@ function Services() {
   const groups = [
     { icon: Wind, title: "AC & Cooling", items: ["Split system AC install & repair", "Central air service & replacement", "Refrigerant recharge & leak repair", "Air handler & coil service", "Thermostat & controls installation", "Seasonal AC tune-ups"] },
     { icon: Flame, title: "Heating & Boilers", items: ["Gas & oil boiler repair & replacement", "Oil furnace service & tune-up", "Radiator & baseboard heat service", "Heat pump install & repair", "Emergency heating restoration", "Energy-efficient heating upgrades"] },
-    { icon: Settings, title: "Chillers & Commercial HVAC", items: ["Chiller installation & service", "Water source heat pump systems", "Roof-top unit repair & maintenance", "Commercial split system service", "Preventive maintenance contracts", "Low voltage & controls work"] },
+    { icon: Settings, title: "Chillers & Commercial HVAC", items: ["Chiller installation & service", "Roof-top unit repair & maintenance", "Commercial split system service", "Preventive maintenance contracts", "Cooling tower service", "Low voltage & controls work"] },
     { icon: ShieldCheck, title: "HVAC Maintenance Plans", items: ["Customized periodic check-ups", "Filter replacement programs", "Duct inspection & cleaning", "IAQ & air quality testing", "UV purifier & humidifier service", "Priority scheduling for members"] },
-    { icon: Droplets, title: "Plumbing — Drain & Sewer", items: ["Drain snaking & hydro-jetting", "Clogged toilet & sink repair", "Main sewer line clearing", "Sewer camera inspection", "Root intrusion removal", "Grease trap cleaning"] },
-    { icon: Wrench, title: "Plumbing — Pipe & Fixtures", items: ["Burst & leaking pipe repair", "Pipe rerouting & repiping", "Leak detection & slab repair", "Faucet, toilet & fixture install", "Water heater install & repair", "Garbage disposal service"] },
+    { icon: Siren, title: "Emergency HVAC", items: ["24/7 emergency AC repair", "Emergency heat restoration", "After-hours refrigerant leak response", "Emergency thermostat repair", "Commercial HVAC emergencies", "Emergency chiller service"] },
+    { icon: Droplets, title: "Water Source HVAC", items: ["Water source heat pump install & repair", "WSHP unit service & maintenance", "Loop temperature & flow diagnosis", "Refrigerant service for WSHP systems", "Cooling tower & boiler interface service", "Multi-unit portfolio management"] },
   ];
   return (
     <section id="services" className="py-24 bg-secondary/40 scroll-mt-16">
       <div className="max-w-7xl mx-auto px-5 lg:px-8">
-        <SectionHeader kicker="HVAC & Plumbing. All In One Place." title="A complete home & commercial service."
-          sub="We handle everything — from a dripping faucet to a full chiller system. No subcontracting, no runaround. One trusted team." />
+        <SectionHeader kicker="Emergency HVAC. All In One Place." title="A complete home & commercial service."
+          sub="We handle everything — from a failed thermostat to a full chiller system. No subcontracting, no runaround. One trusted team." />
         <div className="grid md:grid-cols-2 gap-6">
           {groups.map((g, i) => (
             <Reveal key={g.title} delay={(i % 2) * 80}>
@@ -496,9 +494,9 @@ function Services() {
 function EmergencyProtocol() {
   const steps = [
     { icon: Phone, title: "You Call or Book", body: "Reach us by phone, chat, or our booking widget — any time, day or night. Our team answers fast so you never wait when it matters most." },
-    { icon: Siren, title: "We Screen & Confirm", body: "We ask about the nature and urgency of your HVAC or plumbing issue. For after-hours requests, we confirm the situation and dispatch immediately." },
+    { icon: Siren, title: "We Screen & Confirm", body: "We ask about the nature and urgency of your HVAC issue. For after-hours requests, we confirm the situation and dispatch immediately." },
     { icon: CheckCircle2, title: "Confirmation Sent", body: "You receive SMS and email confirmation the moment your appointment is set. Our on-call manager gets a full job summary and your address." },
-    { icon: Wrench, title: "Tech Dispatched", body: "A licensed Al's Twin Air technician heads your way — HVAC or plumbing, same speed. Leaks and no-heat emergencies get priority dispatch." },
+    { icon: Wrench, title: "Tech Dispatched", body: "A licensed Call Dave! technician heads your way. No-heat and no-AC emergencies get priority dispatch." },
   ];
   return (
     <section className="py-24 bg-charcoal">
@@ -508,7 +506,7 @@ function EmergencyProtocol() {
             <p className="text-turquoise text-xs font-semibold tracking-[0.2em] uppercase mb-3">After-Hours Emergency Flow</p>
             <h2 className="font-display text-4xl md:text-5xl font-semibold text-white mb-4">We Handle Emergencies Right.</h2>
             <p className="text-lg text-white/70 leading-relaxed">
-              Broken AC in August. No heat in January. Burst pipe at midnight. Al's Twin Air is here 24 hours a day, 7 days a week — because comfort emergencies don't follow business hours.
+              Broken AC in August. No heat in January. Refrigerant leak at midnight. Call Dave! is here 24 hours a day, 7 days a week — because comfort emergencies don't follow business hours.
             </p>
           </div>
         </Reveal>
@@ -525,13 +523,6 @@ function EmergencyProtocol() {
             </Reveal>
           ))}
         </div>
-        <Reveal>
-          <div className="mt-12 rounded-2xl bg-turquoise/10 border border-turquoise/30 p-6 text-center max-w-2xl mx-auto">
-            <p className="text-white/90 text-sm leading-relaxed">
-              <strong className="text-turquoise">Second phone line:</strong> Call 301-996-4274 if the primary line is busy. We're reachable around the clock.
-            </p>
-          </div>
-        </Reveal>
       </div>
     </section>
   );
@@ -539,9 +530,9 @@ function EmergencyProtocol() {
 
 function HowItWorks() {
   const steps = [
-    { n: "01", title: "Select Your Service", body: "Choose HVAC or plumbing from our booking widget — AC, heating, drain, water heater, and more. One click to get started." },
+    { n: "01", title: "Select Your Service", body: "Choose your HVAC service from our booking widget — AC, heating, maintenance, and more. One click to get started." },
     { n: "02", title: "Pick a Time Slot", body: "Standard slots from 9am–3pm. Emergency slots from 3pm onwards, same day. Confirmation by SMS and email instantly." },
-    { n: "03", title: "Al's Twin Air Shows Up. Problem Solved.", body: "A licensed tech arrives on time with the right parts. We do the job, walk you through it, and guarantee the work." },
+    { n: "03", title: "Call Dave! Shows Up. Problem Solved.", body: "A licensed tech arrives on time with the right parts. We do the job, walk you through it, and guarantee the work." },
   ];
   return (
     <section className="py-24 bg-white">
@@ -570,8 +561,8 @@ function GoogleReviews() {
   return (
     <section className="py-24 bg-secondary/40">
       <div className="max-w-7xl mx-auto px-5 lg:px-8">
-        <SectionHeader kicker="Google Reviews · 5★ Rated" title="What the DC Metro Says About Us"
-          sub="Trusted by homeowners, businesses, and property managers across Washington DC, Maryland & Virginia." />
+        <SectionHeader kicker="Google Reviews · 5★ Rated" title="What Prince George's County Says About Us"
+          sub="Trusted by homeowners, businesses, and property managers across Lanham and Prince George's County." />
         <div className="grid md:grid-cols-2 gap-6">
           {REVIEWS.map((r, i) => (
             <Reveal key={r.name} delay={i * 80}>
@@ -599,7 +590,7 @@ function GoogleReviews() {
           ))}
         </div>
         <Reveal>
-          <p className="text-center text-sm text-muted-foreground mt-8">Verified reviews from Google · Al's Twin Air, LLC</p>
+          <p className="text-center text-sm text-muted-foreground mt-8">Verified reviews from Google · Call Dave! Emergency HVAC Services</p>
         </Reveal>
       </div>
     </section>
@@ -607,12 +598,12 @@ function GoogleReviews() {
 }
 
 function ServiceArea() {
-  const areas = ["Washington, DC", "Silver Spring", "Bethesda", "College Park", "Hyattsville", "Rockville", "Bowie", "Upper Marlboro", "Arlington", "Alexandria", "Falls Church", "Greenbelt"];
+  const areas = ["Lanham", "Bowie", "Upper Marlboro", "College Park", "Hyattsville", "Greenbelt", "Landover", "Riverdale Park", "Beltsville", "Laurel"];
   return (
     <section id="area" className="py-24 bg-white scroll-mt-16">
       <div className="max-w-7xl mx-auto px-5 lg:px-8">
-        <SectionHeader kicker="Service Area — Washington DC Metro" title="Proudly Serving the DC Metro Area"
-          sub="Based in Washington, DC — covering the District, Maryland suburbs, and Northern Virginia." />
+        <SectionHeader kicker="Service Area — Prince George's County, MD" title="Proudly Serving Prince George's County"
+          sub="Based in Lanham, MD — covering Prince George's County and the surrounding area." />
         <Reveal>
           <div className="flex flex-wrap justify-center gap-3 max-w-4xl mx-auto">
             {areas.map((a) => (
@@ -637,7 +628,7 @@ function FinalCTA({ onBook }: { onBook: () => void }) {
             Here When You Need Us. <span className="text-turquoise">24/7.</span>
           </h2>
           <p className="text-white/75 text-lg md:text-xl mb-10 max-w-2xl mx-auto">
-            Book online or call Al's Twin Air directly — DC Metro's trusted HVAC and plumbing team is ready for your home, business, or property portfolio.
+            Book online or call Call Dave! directly — Prince George's County's trusted emergency HVAC team is ready for your home, business, or property portfolio.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
             <a href="#book-service" className="bg-turquoise text-white font-semibold px-8 py-4 rounded-xl inline-flex items-center justify-center gap-2 hover:opacity-90 shadow-turquoise transition animate-float">
@@ -653,7 +644,7 @@ function FinalCTA({ onBook }: { onBook: () => void }) {
             <p><a href={`mailto:${EMAIL}`} className="hover:text-turquoise inline-flex items-center gap-2"><Mail className="size-4" /> {EMAIL}</a></p>
             <p className="text-white/50 text-sm">{ADDRESS}</p>
           </div>
-          <p className="text-white/50 text-sm mt-6">Licensed. Insured. Open 24 Hours. Serving Washington DC Metro.</p>
+          <p className="text-white/50 text-sm mt-6">Licensed. Insured. Open 24 Hours. Serving Lanham & Prince George's County.</p>
         </Reveal>
       </div>
     </section>

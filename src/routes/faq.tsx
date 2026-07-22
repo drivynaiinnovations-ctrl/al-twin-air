@@ -1,19 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Phone, ChevronDown, AlertTriangle, Wrench, DollarSign, ShieldCheck, Calendar, ArrowRight, Siren, Wind } from "lucide-react";
+import { Phone, ChevronDown, AlertTriangle, Wrench, DollarSign, ShieldCheck, Calendar, ArrowRight, Siren, Wind, Building2 } from "lucide-react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 
-const PHONE = "202-388-3888";
+const PHONE = "301-555-1234";
 
 export const Route = createFileRoute("/faq")({
   component: FaqPage,
   head: () => ({
     meta: [
-      { title: "HVAC & Plumbing FAQ | Al's Twin Air, LLC — Washington DC Metro" },
-      { name: "description", content: "Expert HVAC and plumbing answers from Al's Twin Air. AC failures, boiler issues, drain emergencies, water heaters, pricing, and prevention tips. Serving Washington DC Metro 24/7." },
-      { property: "og:title", content: "HVAC & Plumbing FAQ | Al's Twin Air, LLC" },
-      { property: "og:description", content: "Straight answers to common HVAC and plumbing questions — from emergencies to seasonal maintenance." },
+      { title: "Emergency HVAC FAQ | Call Dave! — Lanham & Prince George's County, MD" },
+      { name: "description", content: "Expert HVAC answers from Call Dave! Pricing, financing, SEER ratings, refrigerant, troubleshooting & emergencies. Serving Lanham & Prince George's County 24/7." },
+      { property: "og:title", content: "Emergency HVAC FAQ | Call Dave!" },
+      { property: "og:description", content: "Straight answers to common HVAC questions — from emergencies to pricing to seasonal maintenance." },
       { name: "robots", content: "index, follow" },
     ],
   }),
@@ -22,27 +22,19 @@ export const Route = createFileRoute("/faq")({
 const EMERGENCY_STEPS = [
   {
     label: "AC Failure (Summer)",
-    steps: ["Check thermostat — set to cool, temp below current", "Check circuit breaker for the AC unit", "Check/replace air filter if clogged", "Check outdoor unit — clear debris around it", "Call Al's Twin Air — 202-388-3888"],
+    steps: ["Check thermostat — set to cool, temp below current", "Check circuit breaker for the AC unit", "Check/replace air filter if clogged", "Check outdoor unit — clear debris around it", "Call Dave! — 301-555-1234"],
   },
   {
     label: "No Heat / Boiler Failure",
-    steps: ["Check thermostat is set to heat", "Check circuit breaker for furnace/boiler", "Check pilot light (older units)", "Check fuel supply (oil/gas shutoff valve open)", "Call Al's Twin Air — priority dispatch"],
+    steps: ["Check thermostat is set to heat", "Check circuit breaker for furnace/boiler", "Check pilot light (older units)", "Check fuel supply (oil/gas shutoff valve open)", "Call Dave! — priority dispatch"],
   },
   {
-    label: "Burst Pipe / Major Leak",
-    steps: ["Shut main water valve immediately (clockwise)", "Turn off electricity near affected area", "Open lowest faucet to release pressure", "Take photos for insurance", "Call Al's Twin Air — 202-388-3888"],
-  },
-  {
-    label: "Sewage Backup",
-    steps: ["Stop ALL water use immediately", "Don't touch backed-up water", "Open windows for ventilation", "Call Al's Twin Air — priority dispatch"],
+    label: "Burning Smell From Vents",
+    steps: ["Dust smell at first heating-season startup is normal", "Persistent, electrical, or plastic burning smell is not", "Turn the system off at the thermostat", "Call Dave! immediately — 301-555-1234"],
   },
   {
     label: "Gas Smell",
     steps: ["Evacuate immediately — don't touch switches", "Call 911 from outside", "Call your gas company", "Call us after you're safe"],
-  },
-  {
-    label: "Water Heater Leaking",
-    steps: ["Shut cold water supply line to heater", "Turn off power (breaker or gas to pilot)", "Call Al's Twin Air — 202-388-3888"],
   },
 ];
 
@@ -52,132 +44,179 @@ interface FaqSection { id: string; label: string; icon: React.ElementType; items
 const FAQ_SECTIONS: FaqSection[] = [
   {
     id: "hvac",
-    label: "HVAC Emergencies",
-    icon: Wind,
+    label: "Emergencies",
+    icon: Siren,
     items: [
       {
-        q: "My AC stopped working in the middle of summer — what do I do first?",
-        a: "Start at the thermostat: confirm it's set to COOL and the temperature is below the current room temp. Check your circuit breaker — AC units frequently trip breakers. Check or replace your air filter if it looks clogged (a choked filter can shut the system down). Check the outdoor unit for debris blocking airflow. If none of that restores cooling, the issue is mechanical — refrigerant, compressor, or electrical. Call us and we'll diagnose it fast.",
+        q: "What counts as an HVAC emergency?",
+        a: "We treat these as true emergencies requiring immediate response: no heat when outdoor temps are below 40°F, no AC when indoor temps exceed 90°F (especially with elderly, infants, or medical needs in the home), a gas smell near HVAC equipment, a triggered carbon monoxide alarm, a persistent burning smell from the vents, a refrigerant leak with visible ice buildup, or complete system failure at a commercial property.",
       },
       {
-        q: "My heat went out — the boiler isn't firing. What should I check?",
-        a: "Verify the thermostat is set to HEAT and the temperature is set above the room temperature. Check the circuit breaker — boilers have dedicated circuits that can trip. For older boilers, check whether the pilot light is out and attempt to relight per the manufacturer's label. Verify the gas shutoff valve near the boiler is open (handle parallel to the pipe = open). If you have an oil system, check the fuel level. If none of this helps — or if you see error codes on the display — call us immediately. No heat in DC winter is an emergency.",
+        q: "My heat went out in the middle of the night. Can you help?",
+        a: "Yes. Call Dave! provides 24/7 emergency service across Lanham and Prince George's County. Call 301-555-1234 right now and we'll dispatch a technician to you as soon as possible.",
       },
       {
-        q: "My AC is running but not cooling. What's wrong?",
-        a: "The most common causes: low refrigerant (usually a leak somewhere in the system), a dirty or frozen evaporator coil, a clogged air filter restricting airflow, or a failing capacitor on the compressor. Check your filter first — a severely clogged filter can freeze the coil and cut cooling significantly. If the filter is clean, the issue is inside the system and needs a licensed tech. Do not add refrigerant without a leak check — you'll just lose it again.",
+        q: "My AC stopped working during a heat wave. How fast can you get here?",
+        a: "We understand this is urgent. Call 301-555-1234 and we'll prioritize your call and get a technician out same day whenever possible — our goal is to restore your comfort as quickly as possible.",
       },
       {
-        q: "How often should I service my HVAC system?",
-        a: "Twice a year is the industry standard: once before cooling season (spring) and once before heating season (fall). A tune-up includes coil cleaning, refrigerant check, filter replacement, electrical connections, thermostat calibration, and lubrication of moving parts. Regular maintenance extends equipment life, maintains efficiency, and catches issues before they become expensive failures. Al's Twin Air offers customized maintenance contracts — one call covers your whole season.",
+        q: "Do you charge extra for after-hours emergency calls?",
+        a: "Call us at 301-555-1234 to discuss current emergency service pricing. We always disclose costs upfront before any work begins — no surprises on the invoice.",
       },
       {
-        q: "My furnace or air handler is making a loud banging, squealing, or rattling noise.",
-        a: "Banging on startup: usually a delayed ignition — gas builds up before lighting, causing a small explosion. Don't ignore this — it can crack the heat exchanger over time. Squealing: worn blower belt or failing motor bearing. Rattling: loose panel, debris in the blower, or loose ductwork. Any of these noises warrant a service call before they escalate. A squealing motor bearing will fail completely if ignored; a cracked heat exchanger is a carbon monoxide risk.",
+        q: "I smell gas near my HVAC system. What do I do?",
+        a: "Leave your home immediately. Do not operate any electrical switches or lights. Call your gas company's emergency line from outside, then call us. A gas smell near HVAC equipment is a serious safety emergency.",
       },
     ],
   },
   {
-    id: "plumbing",
-    label: "Plumbing Emergencies",
-    icon: AlertTriangle,
+    id: "equipment",
+    label: "Systems & Equipment",
+    icon: Wind,
     items: [
       {
-        q: "My pipe burst — water is everywhere. What do I do right now?",
-        a: "First, shut the main water valve immediately — clockwise until it stops. It's usually near the water meter, in the basement, or outside at the foundation. If water is near outlets or an electrical panel, flip the breaker for that area before touching anything. Open a faucet on the lowest floor to release remaining pressure, move valuables, take photos for insurance, and call us. Once the main valve is off, the flooding stops — you've handled the hard part.",
+        q: "What is a heat pump and how does it work?",
+        a: "A heat pump is a highly efficient heating AND cooling system that moves heat rather than generating it. In summer it removes heat from your home; in winter it pulls heat from outside air — even cold air — and moves it inside. Modern cold-climate heat pumps work effectively well below freezing and can significantly reduce energy bills compared to a traditional gas furnace.",
       },
       {
-        q: "Sewage is coming up through my drains. What should I do?",
-        a: "Your main sewer line is blocked. Stop all water use immediately — no flushing, no sinks, no showers. Don't use chemical drain cleaners; they won't reach a main line blockage. Avoid contact with backed-up water, open windows to ventilate, and call us for emergency drain camera inspection and hydro-jetting. Common causes include grease buildup, tree roots, flushed wipes, or collapsed pipes.",
+        q: "What is a mini-split system?",
+        a: "A ductless mini-split is a heating and cooling system that doesn't require ductwork. It consists of an outdoor compressor unit and one or more indoor air-handling units — ideal for additions, garages, or any space without existing ducts.",
       },
       {
-        q: "My toilet keeps running constantly.",
-        a: "That constant hiss wastes up to 200 gallons a day. It's almost always a worn flapper valve or failing fill valve. Quick test: put a few drops of food coloring in the tank. If color appears in the bowl without flushing, the flapper is leaking. A toilet that flushes randomly ('ghost flushing') is the same issue. Don't ignore it — the water loss is real and it shows on your bill.",
+        q: "What refrigerant does my system use?",
+        a: "Older systems (pre-2010) often use R-22, which is now phased out and expensive to source. Systems from roughly 2010–2024 typically use R-410A. New systems use newer, lower-impact refrigerants like R-454B or R-32 under current EPA regulations. We'll tell you exactly what your system uses during a service call.",
       },
       {
-        q: "My sink or shower drains really slowly.",
-        a: "Slow drains are the early warning sign of a bigger clog forming. In bathrooms, hair and soap scum are almost always the cause. In kitchens, grease and food particles are the culprit. Warning: if two or more drains in the house are slow simultaneously, that's a blockage in the main line — beyond any plunger or home remedy. Call us for a camera inspection.",
+        q: "What SEER rating should my new AC have?",
+        a: "SEER2 (Seasonal Energy Efficiency Ratio) measures efficiency — the higher the number, the more efficient the system. The federal minimum for our region is 14 SEER2. We typically recommend 16–20 SEER2 for meaningful energy savings; higher-SEER systems cost more upfront but save money every month.",
       },
       {
-        q: "I have no hot water at all.",
-        a: "Gas heater: check if the pilot light went out — most modern heaters have an ignition button. If it won't relight or you smell gas, stop and call us. Electric heater: the breaker may have tripped — reset it and wait 45 minutes. If it keeps tripping, that's a wiring or element issue. Tankless: check for an error code on the display. Water heaters last 8–12 years — if yours is in that range and struggling, we can help you weigh repair vs. replacement.",
+        q: "What size HVAC system do I need?",
+        a: "Proper sizing comes from a Manual J load calculation — it accounts for square footage, insulation, windows, ceiling height, and local climate. Never let a system get sized by square footage alone. We run a proper load calculation on every installation.",
+      },
+      {
+        q: "What is a smart thermostat and do I need one?",
+        a: "A smart thermostat (Nest, Ecobee, Honeywell) learns your schedule, can be controlled from your phone, and optimizes your system to save energy. Most homeowners save 10–15% on heating and cooling bills after installing one. We install and program all major brands.",
       },
     ],
   },
   {
     id: "common",
-    label: "Common Problems",
+    label: "Troubleshooting",
     icon: Wrench,
     items: [
       {
-        q: "My HVAC system is short-cycling — turning on and off every few minutes.",
-        a: "Short-cycling is hard on compressors and significantly shortens equipment life. Causes include: an oversized system (too powerful for the space — cools too fast, shuts off before completing a full cycle), a refrigerant leak, a dirty evaporator coil, or a failing thermostat. If the system is older and has been short-cycling for a while, the compressor may already be strained. A technician visit will identify whether it's a dirty coil (cleanable) or a sizing/refrigerant issue that requires more involved work.",
+        q: "My AC is running but not cooling. What's wrong?",
+        a: "Common causes: a dirty air filter (check and replace first), low refrigerant (needs a professional recharge), a frozen evaporator coil, dirty condenser coils, a failed capacitor, or a thermostat issue. Call us for a diagnostic.",
       },
       {
-        q: "My water pressure dropped suddenly.",
-        a: "The location of the drop tells us everything. One faucet only: clogged aerator. Hot water only: sediment in the water heater or a failing pressure valve. Whole house suddenly: a hidden leak, damaged main line, or failing pressure regulator. Do the meter test — write down the reading, use zero water for 30 minutes, check again. If the number moved, water is escaping somewhere.",
+        q: "My furnace is blowing cold air. What should I check?",
+        a: "First check the thermostat — make sure it's set to HEAT, not FAN ON. Check the air filter; a clogged filter can cause the furnace to overheat and shut off. Check the pilot light or igniter. If those are fine, you may have a failed heat exchanger, flame sensor, or gas supply issue — call us.",
       },
       {
-        q: "There's ice forming on my AC's indoor coil or outdoor unit.",
-        a: "Ice on the indoor coil almost always means restricted airflow — a clogged filter, closed vents, or a blower problem. Ice on the outdoor unit in summer means refrigerant is too low. Either way, shut the system off and run it in FAN ONLY mode to defrost for 2–3 hours. Do not run the compressor with ice on it — you can damage the compressor permanently. Replace the filter and recheck. If it freezes again, you need a refrigerant check or airflow diagnosis.",
+        q: "My HVAC system is making strange noises. What do they mean?",
+        a: "Banging or clanking usually means a loose or broken part — shut off the system and call immediately. Squealing or screeching points to a belt or bearing issue — schedule service soon. Rattling is often a loose panel or debris — usually a quick fix. Clicking repeatedly suggests an ignition or electrical issue. Hissing can mean a refrigerant leak — call immediately.",
       },
       {
-        q: "My water bill spiked but I can't find any leak.",
-        a: "Check the toilet first — drop food coloring in the tank; color in the bowl without flushing means a leaking flapper. Do the meter test: note the reading, use zero water for 30 minutes, check again. Any movement means an active leak. Check under all sinks and behind appliances for moisture. If the meter confirms loss but you can't find the source, we use sound amplification equipment to locate hidden leaks without opening walls.",
+        q: "My energy bills are suddenly much higher. Why?",
+        a: "Sudden increases are often caused by a dirty filter restricting airflow, a refrigerant leak making the system work harder, a failing capacitor or compressor, duct leaks losing conditioned air, or an aging system losing efficiency. A tune-up or diagnostic will identify the cause.",
       },
       {
-        q: "My pipes make a loud banging noise when I use water.",
-        a: "That's 'water hammer' — when water flow stops suddenly, the pressure wave slams the pipe walls. Not dangerous short-term, but repeated vibration loosens fittings over time. The fix is a water hammer arrestor — a small device installed at the supply line of the affected fixture. If it only happens with hot water, the pipe may be rubbing against a bracket as it expands with heat — a different but equally easy fix.",
+        q: "Why is my AC freezing up / forming ice?",
+        a: "Ice is caused by restricted airflow (dirty filter or blocked vents), low refrigerant, or a failing blower motor. Turn the system off and switch the fan to ON (not AUTO) to defrost, then replace the filter. If it returns, call us — low refrigerant usually means a leak.",
+      },
+      {
+        q: "My system keeps cycling on and off. Is that normal?",
+        a: "Short-cycling is not normal and adds wear over time. Common causes: an oversized system, a dirty filter, low refrigerant, a failed thermostat, or an electrical issue. It should be addressed promptly.",
+      },
+      {
+        q: "My thermostat isn't responding. What do I do?",
+        a: "Check the batteries first if it's battery-powered. Check the circuit breaker for the HVAC system. Make sure it's set to the correct mode and the set temperature is on the correct side of the current room temperature. Still unresponsive? Call us.",
       },
     ],
   },
   {
     id: "pricing",
-    label: "Pricing & Estimates",
+    label: "Pricing & Financing",
     icon: DollarSign,
     items: [
       {
-        q: "How much will this cost?",
-        a: "Every job is different — and the only way to give you an accurate price is to see the situation in person. We don't quote prices over the phone because we'd rather be honest with you than throw out a number that changes when our tech shows up. The age of the equipment, accessibility, what we find inside the system, and what parts are needed all affect the true cost. We assess everything properly and give you a clear quote before any work begins. No surprises.",
+        q: "How much does an AC tune-up cost?",
+        a: "Tune-ups typically range from $69–$99 for a standard seasonal inspection, though pricing can vary with system size and condition. Call 301-555-1234 for current pricing.",
       },
       {
-        q: "Does homeowner's insurance cover HVAC or plumbing repairs?",
-        a: "It depends on the cause. Usually covered: sudden, accidental events — a pipe bursts unexpectedly, an AC unit shorts out and damages the surrounding area. Usually not covered: gradual wear and tear, lack of maintenance, or flooding from outside the home (requires separate flood insurance). Document everything with photos before and after, save all receipts, and report to your insurer quickly. We can provide detailed documentation of what we found and repaired, which significantly helps with claims.",
+        q: "How much does a new HVAC system cost?",
+        a: "Costs vary significantly based on the size of the space, system type, and installation complexity. Residential systems typically range from $4,000 to $12,000+. We provide free estimates — call or book a consultation.",
+      },
+      {
+        q: "Is refrigerant expensive to add?",
+        a: "Pricing varies by type — R-410A and newer refrigerants like R-454B have different price points. We always disclose refrigerant cost before adding it and explain whether a recharge is the right call versus system replacement.",
+      },
+      {
+        q: "Do you offer financing?",
+        a: "Yes, financing options are available for qualifying customers on new system installations. Ask about current plans when you call or book.",
+      },
+      {
+        q: "Are there tax credits for a new HVAC system?",
+        a: "Yes — federal tax credits are available for qualifying high-efficiency equipment including heat pumps and high-SEER air conditioners, up to $2,000 for heat pumps. We can help identify qualifying equipment; always confirm specifics with a tax professional.",
       },
       {
         q: "Should I repair or replace my HVAC system?",
-        a: "That's exactly the question we answer during an inspection — and we always give you the honest answer, not the more expensive one. Lean toward repair when: the system is under 10 years old, the repair is isolated, and no other components show wear. Lean toward replacement when: the unit is over 12–15 years old, you've had the same issue repaired more than once, or the repair cost exceeds half the system's remaining value. Modern systems are significantly more energy efficient — replacement often pays for itself faster than expected.",
+        a: "A good rule of thumb: if the repair cost is more than half the cost of a new system and your system is over 10 years old, replacement is usually the smarter investment. We'll always give you an honest read on both options.",
       },
       {
-        q: "What are the benefits of a maintenance contract?",
-        a: "Al's Twin Air maintenance contracts include scheduled tune-ups (spring AC check, fall heating check), priority scheduling, discounted labor rates on repairs, and detailed service records for your system. Property managers in particular find contracts invaluable — we track every unit across a portfolio and alert you to aging equipment before it becomes an emergency. The savings in avoided emergency calls alone typically more than cover the contract cost.",
+        q: "Do you price match?",
+        a: "We're committed to competitive, fair pricing. If you have a competing quote, call us and we'll do our best to earn your business.",
       },
     ],
   },
   {
     id: "prevention",
-    label: "Prevention & Maintenance",
+    label: "Maintenance Plans",
     icon: ShieldCheck,
     items: [
       {
-        q: "What's my seasonal HVAC & plumbing checklist?",
-        a: "Spring (before cooling season): replace HVAC filter, schedule AC tune-up, inspect outdoor unit and clear debris, check refrigerant levels, turn on outdoor hose bibs and check for winter damage. Fall (before heating season): schedule heating tune-up, check boiler/furnace, test thermostat, inspect hot water heater, insulate outdoor pipes and disconnect hoses, confirm everyone knows where the main water shutoff is. Year-round: change HVAC filters every 1–3 months, test smoke/CO detectors monthly.",
+        q: "How often should I have my HVAC system serviced?",
+        a: "Twice a year — once in spring before cooling season and once in fall before heating season. Regular tune-ups catch small problems before they become expensive emergencies.",
       },
       {
-        q: "How do I know if I have a hidden water leak?",
-        a: "The most reliable method is the water meter test: write down the meter reading, use zero water for 30 minutes, then check again. Any movement means water is escaping somewhere. After confirming a leak, check toilets first (food coloring test in the tank), then under all sinks and behind appliances for moisture or staining, then the yard for wet patches or unusually lush grass above where the water or sewer line runs. If you can't find the source, we use sound amplification equipment to locate hidden leaks precisely — no guessing, no unnecessary wall cuts.",
+        q: "What does a tune-up include?",
+        a: "A standard Call Dave! tune-up is a 23-point inspection: refrigerant levels, coil cleaning, electrical connections, lubrication of moving parts, thermostat calibration, heat exchanger inspection, safety controls testing, airflow and ductwork check, and more.",
       },
       {
-        q: "What is a maintenance plan and why do I need one?",
-        a: "A maintenance plan schedules regular check-ups for your HVAC and plumbing systems before problems develop. For HVAC, that's twice a year: spring (AC) and fall (heat). For plumbing, that's an annual inspection of supply lines, shutoff valves, water heater, and visible pipe connections. Regular maintenance catches worn parts, refrigerant issues, and sediment buildup before they become emergency calls. It also maintains manufacturer warranties on newer equipment and extends overall system life.",
+        q: "How often should I change my air filter?",
+        a: "Standard 1-inch filters: every 1–3 months. Thicker 4–5 inch media filters: every 6–12 months. Pets, allergies, or a dusty environment mean changing more often. A clogged filter is the #1 cause of avoidable HVAC problems.",
       },
       {
-        q: "My HVAC filter — how often should I really change it?",
-        a: "For standard 1-inch filters: every 1–3 months depending on use, pets, and dust levels. For thicker media filters (4–5 inch): every 6–12 months. A clogged filter is the number one cause of avoidable HVAC problems — it starves the system of airflow, causes the coil to freeze, forces the blower to work harder, and reduces efficiency. Check the filter monthly. If you hold it up to the light and can't see through it, replace it. It's the cheapest maintenance you can do.",
+        q: "Do I need to clean my air ducts?",
+        a: "Duct cleaning is recommended every 3–5 years, or sooner if you notice excessive dust, mold smells, pest activity, or after major renovations.",
       },
       {
-        q: "What should I do every year to keep my plumbing healthy?",
-        a: "Flush your water heater annually to remove sediment — extends life significantly. Test all shutoff valves (sinks, toilets, water heater) with a quarter turn and back to prevent seizing. Check under every sink and behind every toilet for moisture or soft flooring. Clean faucet aerators and showerheads to remove mineral buildup. Know where your main shutoff valve is — every adult in the home should know too.",
+        q: "Is a maintenance plan worth it?",
+        a: "For most homeowners, yes — a plan provides scheduled tune-ups, priority service, and repair discounts, and typically pays for itself by preventing a single emergency repair. Ask us about current maintenance plan pricing and benefits.",
+      },
+    ],
+  },
+  {
+    id: "commercial",
+    label: "Commercial & Property Management",
+    icon: Building2,
+    items: [
+      {
+        q: "Do you service commercial buildings?",
+        a: "Yes. Call Dave! serves commercial properties across Lanham and Prince George's County — office buildings, retail, restaurants, and warehouses.",
+      },
+      {
+        q: "Can you handle a multi-zone commercial system?",
+        a: "Yes. We design, install, and service multi-unit and multi-zone commercial HVAC systems, and our technicians are trained on commercial-grade equipment.",
+      },
+      {
+        q: "Do you offer service contracts for businesses and property managers?",
+        a: "Yes. We offer planned maintenance contracts for commercial customers and property managers — scheduled tune-ups, priority service, and preferred pricing on repairs across every property in a portfolio.",
+      },
+      {
+        q: "Are your technicians vetted for commercial and multi-unit properties?",
+        a: "Yes. All Call Dave! technicians are licensed, insured, and background-checked before ever stepping onto a commercial or multi-unit site.",
       },
     ],
   },
@@ -208,13 +247,13 @@ function FaqPage() {
         <section className="bg-charcoal text-white py-20 px-5 lg:px-8">
           <div className="max-w-4xl mx-auto text-center">
             <span className="inline-flex items-center gap-2 text-turquoise text-xs font-semibold tracking-[0.2em] uppercase mb-5">
-              <ShieldCheck className="size-3.5" /> Expert HVAC & Plumbing Answers
+              <ShieldCheck className="size-3.5" /> Expert Emergency HVAC Answers
             </span>
             <h1 className="font-display text-4xl md:text-6xl font-semibold leading-[1.05] mb-6">
-              HVAC &amp; Plumbing FAQ<span className="text-turquoise">.</span>
+              Emergency HVAC FAQ<span className="text-turquoise">.</span>
             </h1>
             <p className="text-lg text-white/80 max-w-2xl mx-auto leading-relaxed mb-8">
-              Straight answers to the most common HVAC and plumbing questions — from AC failures to burst pipes, seasonal maintenance to pricing. No fluff.
+              Straight answers to the most common HVAC questions — from AC failures to pricing, financing to seasonal maintenance. No fluff.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a href="/#book-service"
@@ -236,7 +275,7 @@ function FaqPage() {
               <Siren className="size-6 text-turquoise shrink-0" />
               <h2 className="font-display text-2xl font-semibold">Emergency? What to Do Before We Arrive</h2>
             </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {EMERGENCY_STEPS.map((e) => (
                 <div key={e.label} className="bg-white/5 rounded-xl p-5">
                   <p className="font-semibold text-turquoise text-sm mb-3">{e.label}</p>
@@ -314,7 +353,7 @@ function FaqPage() {
         <section className="py-20 bg-charcoal text-white text-center px-5">
           <div className="max-w-2xl mx-auto">
             <h2 className="font-display text-4xl font-semibold mb-4">Still Have a Question?</h2>
-            <p className="text-white/70 mb-8 text-lg">Call us directly or book online — our team is ready 24/7 for HVAC and plumbing across the DC Metro.</p>
+            <p className="text-white/70 mb-8 text-lg">Call us directly or book online — our team is ready 24/7 for emergency HVAC across Lanham and Prince George's County.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a href="/#book-service"
                 className="bg-turquoise text-white font-semibold px-8 py-4 rounded-xl flex items-center justify-center gap-2 hover:opacity-90 transition">

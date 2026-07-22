@@ -2,9 +2,9 @@ import { Link } from "@tanstack/react-router";
 import { Phone, Mail, Wind } from "lucide-react";
 import { SERVICE_NAV } from "./SiteHeader";
 
-const PHONE = "202-388-3888";
-const EMAIL = "alstwinair.llc@gmail.com";
-const ADDRESS = "1914 Benning Road, NE Suite 100, Washington, DC 20002";
+const PHONE = "301-555-1234";
+const EMAIL = "dave@calldaveair.com";
+const ADDRESS = "Lanham, MD 20706";
 
 export function SiteFooter() {
   return (
@@ -13,8 +13,9 @@ export function SiteFooter() {
         <div>
           <div className="flex items-center gap-2 mb-3">
             <div className="size-9 rounded-lg bg-turquoise flex items-center justify-center text-white"><Wind className="size-5" /></div>
-            <span className="font-display text-xl font-semibold text-white">Al's Twin Air, LLC</span>
+            <span className="font-display text-xl font-semibold text-white">Call Dave!</span>
           </div>
+          <p className="text-sm text-white/60 -mt-1 mb-2">Emergency HVAC Services</p>
           <p className="italic text-white/70">"Here When You Need Us. 24 Hours a Day. 7 Days a Week."</p>
           <p className="text-xs text-white/40 mt-2">{ADDRESS}</p>
         </div>
@@ -33,17 +34,14 @@ export function SiteFooter() {
           <a href={`tel:${PHONE}`} className="text-sm flex items-center gap-2 mb-2 hover:text-turquoise transition">
             <Phone className="size-4 text-turquoise" /> {PHONE}
           </a>
-          <a href="tel:301-996-4274" className="text-sm flex items-center gap-2 mb-2 hover:text-turquoise transition">
-            <Phone className="size-4 text-turquoise" /> 301-996-4274
-          </a>
           <a href={`mailto:${EMAIL}`} className="text-sm flex items-center gap-2 hover:text-turquoise transition">
             <Mail className="size-4 text-turquoise" /> {EMAIL}
           </a>
-          <p className="text-xs text-white/40 mt-4">Licensed & Insured · Washington DC Metro</p>
+          <p className="text-xs text-white/40 mt-4">Licensed & Insured · Lanham & Prince George's County, MD</p>
         </div>
       </div>
       <div className="border-t border-white/10 py-5 text-center text-xs text-white/50">
-        © 2026 Al's Twin Air, LLC. All rights reserved. Washington, DC.
+        © 2026 Call Dave! Emergency HVAC Services. All rights reserved. Lanham, MD.
       </div>
     </footer>
   );

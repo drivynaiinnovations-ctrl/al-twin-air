@@ -1,38 +1,29 @@
 import { useState, useRef, useEffect } from "react";
 import { Link } from "@tanstack/react-router";
-import { Phone, Menu, X, ChevronDown, Wind, Flame, Wrench, Droplets, Gauge, AlertTriangle, ShieldCheck, Siren, MapPin, CalendarDays, Settings } from "lucide-react";
+import { Phone, Menu, X, ChevronDown, Wind, Flame, Droplets, AlertTriangle, Siren, MapPin, CalendarDays, Settings } from "lucide-react";
 
-const PHONE = "202-388-3888";
+const PHONE = "301-555-1234";
 
 export const SERVICE_NAV = [
-  // HVAC
   { label: "AC & Cooling",        href: "/services/ac-cooling",         icon: Wind },
   { label: "Heating & Boilers",   href: "/services/heating-boilers",    icon: Flame },
   { label: "HVAC Maintenance",    href: "/services/hvac-maintenance",   icon: Settings },
   { label: "Emergency HVAC",      href: "/services/emergency-hvac",     icon: Siren },
-  { label: "Chiller Systems",     href: "/services/chiller-systems",    icon: Wind },
+  { label: "Chiller Systems",     href: "/services/chiller-systems",    icon: AlertTriangle },
   { label: "Water Source HVAC",   href: "/services/water-source",       icon: Droplets },
-  // Plumbing
-  { label: "Drain Cleaning",      href: "/services/drain-cleaning",     icon: Droplets },
-  { label: "Water Heater",        href: "/services/water-heater",       icon: Gauge },
-  { label: "Pipe Repair",         href: "/services/pipe-repair",        icon: Wrench },
-  { label: "Fixture Install",     href: "/services/fixture-install",    icon: Wrench },
-  { label: "Leak Detection",      href: "/services/leak-detection",     icon: AlertTriangle },
-  { label: "Emergency Plumbing",  href: "/services/emergency-plumbing", icon: Siren },
-  { label: "Inspections",         href: "/services/inspections",        icon: ShieldCheck },
 ] as const;
 
 export const LOCATIONS_NAV = [
-  { label: "Washington, DC",     href: "/locations/washington-dc" },
-  { label: "Silver Spring, MD",  href: "/locations/silver-spring" },
-  { label: "Bethesda, MD",       href: "/locations/bethesda" },
-  { label: "College Park, MD",   href: "/locations/college-park" },
-  { label: "Hyattsville, MD",    href: "/locations/hyattsville" },
-  { label: "Rockville, MD",      href: "/locations/rockville" },
+  { label: "Lanham, MD",         href: "/locations/lanham" },
   { label: "Bowie, MD",          href: "/locations/bowie" },
   { label: "Upper Marlboro, MD", href: "/locations/upper-marlboro" },
-  { label: "Arlington, VA",      href: "/locations/arlington" },
-  { label: "Alexandria, VA",     href: "/locations/alexandria" },
+  { label: "College Park, MD",   href: "/locations/college-park" },
+  { label: "Hyattsville, MD",    href: "/locations/hyattsville" },
+  { label: "Greenbelt, MD",      href: "/locations/greenbelt" },
+  { label: "Landover, MD",       href: "/locations/landover" },
+  { label: "Riverdale Park, MD", href: "/locations/riverdale-park" },
+  { label: "Beltsville, MD",     href: "/locations/beltsville" },
+  { label: "Laurel, MD",         href: "/locations/laurel" },
 ] as const;
 
 export function SiteHeader({ bookHref = "/#book-service" }: { bookHref?: string }) {
@@ -60,7 +51,7 @@ export function SiteHeader({ bookHref = "/#book-service" }: { bookHref?: string 
         <div className="h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2">
             <div className="size-9 rounded-lg bg-turquoise flex items-center justify-center text-white"><Wind className="size-5" /></div>
-            <span className="font-display text-xl font-semibold text-charcoal">Al's Twin Air</span>
+            <span className="font-display text-xl font-semibold text-charcoal">Call Dave!</span>
           </Link>
 
           <nav ref={navRef} className="hidden md:flex items-center gap-8 text-sm font-medium text-charcoal/80">
@@ -78,22 +69,8 @@ export function SiteHeader({ bookHref = "/#book-service" }: { bookHref?: string 
                   onMouseLeave={() => setOpenDropdown(null)}
                   className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[540px] bg-white rounded-2xl border border-border shadow-luxe p-4 z-50"
                 >
-                  <p className="text-xs font-semibold text-charcoal/40 uppercase tracking-widest mb-2 px-1">HVAC</p>
-                  <div className="grid grid-cols-3 gap-1 mb-3">
-                    {SERVICE_NAV.slice(0, 6).map((s) => {
-                      const Icon = s.icon;
-                      return (
-                        <Link key={s.href} to={s.href} onClick={() => setOpenDropdown(null)}
-                          className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-turquoise/10 hover:text-charcoal transition">
-                          <Icon className="size-4 text-turquoise shrink-0" />
-                          <span className="text-sm font-medium leading-tight">{s.label}</span>
-                        </Link>
-                      );
-                    })}
-                  </div>
-                  <p className="text-xs font-semibold text-charcoal/40 uppercase tracking-widest mb-2 px-1">Plumbing</p>
                   <div className="grid grid-cols-3 gap-1">
-                    {SERVICE_NAV.slice(6).map((s) => {
+                    {SERVICE_NAV.map((s) => {
                       const Icon = s.icon;
                       return (
                         <Link key={s.href} to={s.href} onClick={() => setOpenDropdown(null)}
@@ -177,15 +154,7 @@ export function SiteHeader({ bookHref = "/#book-service" }: { bookHref?: string 
           </button>
           {mobileServicesOpen && (
             <div className="pl-3 flex flex-col gap-1 mb-2">
-              <p className="text-xs font-semibold text-charcoal/40 uppercase tracking-widest mt-1 mb-1">HVAC</p>
-              {SERVICE_NAV.slice(0, 6).map((s) => (
-                <Link key={s.href} to={s.href} onClick={close}
-                  className="py-1.5 text-sm text-charcoal/70 hover:text-turquoise transition">
-                  {s.label}
-                </Link>
-              ))}
-              <p className="text-xs font-semibold text-charcoal/40 uppercase tracking-widest mt-2 mb-1">Plumbing</p>
-              {SERVICE_NAV.slice(6).map((s) => (
+              {SERVICE_NAV.map((s) => (
                 <Link key={s.href} to={s.href} onClick={close}
                   className="py-1.5 text-sm text-charcoal/70 hover:text-turquoise transition">
                   {s.label}

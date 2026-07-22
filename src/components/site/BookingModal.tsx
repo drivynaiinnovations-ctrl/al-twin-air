@@ -80,7 +80,7 @@ export function BookingModal({ open, onClose }: { open: boolean; onClose: () => 
             <CheckCircle2 className="size-12 text-turquoise mx-auto mb-4" />
             <h3 className="font-display text-xl font-semibold text-charcoal mb-2">You're on the schedule!</h3>
             <p className="text-muted-foreground text-sm mb-6">
-              We'll reach out to confirm your appointment details shortly. Check your phone for a text from ABC HVAC.
+              We'll reach out to confirm your appointment details shortly. Check your phone for a text from Call Dave!
             </p>
             <button
               onClick={onClose}

@@ -6,7 +6,7 @@ import { startVapi } from "@/lib/vapi";
 type Role = "alex" | "user";
 interface Msg { role: Role; text: string }
 
-const OPENING = "Hi! I'm Alex, Al's Twin Air's virtual assistant. I can answer questions about our HVAC and plumbing services, pricing, and availability — or connect you with a live technician. What can I help you with?";
+const OPENING = "Hi! I'm Alex, Call Dave!'s virtual assistant. I can answer questions about our HVAC services, pricing, and availability — or connect you with a live technician. What can I help you with?";
 
 export function AlexChat({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [messages, setMessages] = useState<Msg[]>([]);
@@ -52,7 +52,7 @@ export function AlexChat({ open, onClose }: { open: boolean; onClose: () => void
       if (sid) setSessionId(sid);
       setMessages((m) => [...m, { role: "alex", text: reply }]);
     } catch {
-      setMessages((m) => [...m, { role: "alex", text: "Sorry, something went wrong. Please call us at 202-388-3888." }]);
+      setMessages((m) => [...m, { role: "alex", text: "Sorry, something went wrong. Please call us at 301-555-1234." }]);
     } finally {
       setLoading(false);
     }
@@ -80,7 +80,7 @@ export function AlexChat({ open, onClose }: { open: boolean; onClose: () => void
           <div className="flex items-center gap-3">
             <div className="size-9 rounded-full bg-turquoise flex items-center justify-center text-white font-bold text-sm">A</div>
             <div>
-              <p className="font-semibold text-charcoal text-sm leading-tight">Alex · Al's Twin Air</p>
+              <p className="font-semibold text-charcoal text-sm leading-tight">Alex · Call Dave!</p>
               <p className="text-xs text-turquoise flex items-center gap-1">
                 <span className="size-1.5 rounded-full bg-turquoise animate-pulse inline-block" /> Online now
               </p>
@@ -128,7 +128,7 @@ export function AlexChat({ open, onClose }: { open: boolean; onClose: () => void
             value={input}
             onChange={(e) => setInput(e.target.value)}
             disabled={loading}
-            placeholder="Ask an HVAC or plumbing question…"
+            placeholder="Ask an HVAC question…"
             className="flex-1 border border-border rounded-lg px-3 py-2 text-sm text-charcoal placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-turquoise/40 focus:border-turquoise transition disabled:opacity-50"
           />
           <button

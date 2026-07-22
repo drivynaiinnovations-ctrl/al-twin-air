@@ -5,10 +5,10 @@ import { startVapi, VAPI_ASSISTANT_ID } from "@/lib/vapi";
 type Line = { who: "AI" | "You"; text: string };
 
 const SCRIPT: Line[] = [
-  { who: "AI", text: "Hi, this is ABC HVAC. How can I help you today?" },
+  { who: "AI", text: "Call Dave Emergency HVAC, this is Meg — what's going on with your system?" },
   { who: "You", text: "My heat just stopped working and it's freezing." },
   { who: "AI", text: "I'm sorry to hear that. I'm marking this as an emergency. Can I confirm your address and dispatch a technician now?" },
-  { who: "You", text: "Yes — 123 Elm St, Bethesda." },
+  { who: "You", text: "Yes — 123 Elm St, Lanham." },
   { who: "AI", text: "Done. Technician Marcus will arrive within 45 minutes. You'll get an SMS confirmation in a moment." },
 ];
 
@@ -76,7 +76,7 @@ export function DemoModal({ open, onClose }: { open: boolean; onClose: () => voi
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label="ABC HVAC AI Assistant demo"
+      aria-label="Call Dave! AI Assistant demo"
     >
       <div
         onClick={(e) => e.stopPropagation()}
@@ -94,7 +94,7 @@ export function DemoModal({ open, onClose }: { open: boolean; onClose: () => voi
           <div className="flex items-center gap-3">
             <span className="size-2.5 rounded-full bg-turquoise animate-pulse" />
             <div>
-              <p className="font-display text-lg font-semibold text-charcoal leading-tight">ABC HVAC — AI Assistant Demo</p>
+              <p className="font-display text-lg font-semibold text-charcoal leading-tight">Call Dave! — AI Assistant Demo</p>
               <p className="text-xs text-muted-foreground">Live conversation simulation</p>
             </div>
           </div>

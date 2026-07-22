@@ -16,7 +16,7 @@ export const classifyIssue = createServerFn({ method: "POST" })
       messages: [
         {
           role: "user",
-          content: `You are an HVAC and plumbing dispatcher for Al's Twin Air, LLC in Washington DC. Classify the following customer issue as either EMERGENCY or ROUTINE. Emergencies include no AC in extreme heat, no heat in extreme cold, burst pipes, sewage backups, active flooding, gas leaks, boiler failure, and overflowing toilets. Reply with one word only.\n\nIssue: ${data.issue}`,
+          content: `You are an HVAC dispatcher for Call Dave! Emergency HVAC Services in Lanham, MD. Classify the following customer issue as either EMERGENCY or ROUTINE. Emergencies include no AC in extreme heat, no heat in extreme cold, gas leaks, carbon monoxide alarms, boiler failure, and burning smells from HVAC equipment. Reply with one word only.\n\nIssue: ${data.issue}`,
         },
       ],
     });

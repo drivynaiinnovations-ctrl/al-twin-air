@@ -52,7 +52,7 @@ export function VoiceWidget() {
             </button>
           </div>
           <p className="text-sm text-charcoal/80 mb-3">
-            "Hi, this is Al's Twin Air. How can I help you today?"
+            "Call Dave Emergency HVAC, this is Meg — what's going on with your system?"
           </p>
           {isActive ? (
             <button

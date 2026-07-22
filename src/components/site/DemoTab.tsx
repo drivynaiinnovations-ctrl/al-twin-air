@@ -36,10 +36,10 @@ export function DemoTab() {
               <button onClick={() => setOpen(false)}><X className="size-5 text-muted-foreground" /></button>
             </div>
             <div className="space-y-3 text-sm">
-              <Bubble who="AI">Hi, this is ABC HVAC. How can I help you today?</Bubble>
+              <Bubble who="AI">Call Dave Emergency HVAC, this is Meg — what's going on with your system?</Bubble>
               <Bubble who="You">My heat just stopped working and it's freezing.</Bubble>
               <Bubble who="AI">I'm sorry to hear that. I'm marking this as an emergency. Can I confirm your address and dispatch a technician now?</Bubble>
-              <Bubble who="You">Yes — 123 Elm St, Bethesda.</Bubble>
+              <Bubble who="You">Yes — 123 Elm St, Lanham.</Bubble>
               <Bubble who="AI">Done. Technician Marcus will arrive within 45 minutes. You'll get an SMS confirmation in a moment.</Bubble>
             </div>
             <button

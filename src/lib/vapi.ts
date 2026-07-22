@@ -1,7 +1,7 @@
 ﻿import Vapi from "@vapi-ai/web";
 
 export const VAPI_API_KEY = "db2e2fe6-173a-4668-8b6f-f2d03cbd4abc";
-export const VAPI_ASSISTANT_ID = "0f038197-028b-4bcf-817b-f7038127f8bd";
+export const VAPI_ASSISTANT_ID = "2236dad0-1d0f-4f37-9c2d-4d0dcbb7de3e";
 
 // Module-level singleton — created once client-side, reused everywhere.
 let _vapi: Vapi | null = null;
