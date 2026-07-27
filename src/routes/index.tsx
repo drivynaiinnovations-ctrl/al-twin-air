@@ -140,8 +140,6 @@ function Hero({ onBook }: { onBook: () => void }) {
     return () => clearInterval(t);
   }, [total]);
 
-  const current = HERO_SLIDES[slide];
-
   return (
     <>
       {/* Mobile hero */}
@@ -192,15 +190,26 @@ function Hero({ onBook }: { onBook: () => void }) {
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
         <div className="relative max-w-7xl mx-auto px-5 lg:px-8 py-24 w-full">
-          <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 text-turquoise text-xs font-semibold tracking-[0.2em] uppercase mb-6">
-              <span className="size-1.5 rounded-full bg-turquoise animate-pulse" />
-              {current.badge}
-            </span>
-            <h1 className="font-display text-6xl font-semibold text-white leading-[1.05] mb-6">
-              {current.line1} <span className="text-turquoise">{current.line2}</span>
-            </h1>
-            <p className="text-lg text-white/80 leading-relaxed mb-8 max-w-lg">{current.sub}</p>
+          <div className="max-w-2xl relative">
+            {HERO_SLIDES.map((s, i) => (
+              <div
+                key={i}
+                className={`transition-all duration-700 ${
+                  i === slide
+                    ? "opacity-100 translate-y-0 relative"
+                    : "opacity-0 translate-y-4 absolute inset-0 pointer-events-none"
+                }`}
+              >
+                <span className="inline-flex items-center gap-2 text-turquoise text-xs font-semibold tracking-[0.2em] uppercase mb-6">
+                  <span className="size-1.5 rounded-full bg-turquoise animate-pulse" />
+                  {s.badge}
+                </span>
+                <h1 className="font-display text-6xl font-semibold text-white leading-[1.05] mb-6">
+                  {s.line1} <span className="text-turquoise">{s.line2}</span>
+                </h1>
+                <p className="text-lg text-white/80 leading-relaxed mb-8 max-w-lg">{s.sub}</p>
+              </div>
+            ))}
             <div className="flex gap-4 mb-6">
               <a href="#book-service"
                 className="group bg-turquoise text-white font-semibold px-7 py-4 rounded-xl text-base flex items-center gap-2 hover:opacity-90 shadow-turquoise transition">
